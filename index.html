@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famaplás · Pedestais para piso elevado</title>
+<meta name="description" content="Famaplás: fábrica de pedestais para piso elevado em polipropileno, seguindo as normas ABNT. Para quem instala piso elevado.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laranja:#E8792E; --laranja-escuro:#C75F17; --laranja-claro:#FCE9DC;
+  --grafite:#575756; --grafite-escuro:#2E2E2D; --cinza:#6B6B69; --claro:#F4F4F2; --linha:#E3E3E0; --branco:#fff;
+  --display:'Exo 2', 'Arial Black', sans-serif; --texto:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif;
+  --larg:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);font-weight:400;color:var(--grafite-escuro);background:var(--branco);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--larg);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+.hl{color:var(--laranja)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--texto);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja)}
+.eyebrow::before{content:"";width:26px;height:4px;background:var(--laranja)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:6px;font-family:var(--texto);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid transparent;cursor:pointer;transition:.2s}
+.btn-laranja{background:var(--laranja);color:#fff}
+.btn-laranja:hover{background:var(--laranja-escuro)}
+.btn-linha{border-color:#fff;color:#fff;background:transparent}
+.btn-linha:hover{background:rgba(255,255,255,.12)}
+
+.demo{background:var(--grafite-escuro);color:#DADAD6;font-size:12.5px;letter-spacing:.03em;text-align:center;padding:8px 16px}
+.demo b{color:var(--laranja);font-weight:700}
+
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.marca img{height:54px;width:auto}
+.marca .alt{display:none;font-family:var(--display);font-weight:700;font-size:26px;color:var(--grafite)}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.menu a:hover{color:var(--laranja)}
+.nav .btn{padding:12px 20px;font-size:13px}
+@media(max-width:900px){.menu{display:none}.nav .btn{display:none}}
+
+.hero{position:relative;background:var(--grafite-escuro);color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,46,45,.96) 0%,rgba(46,46,45,.8) 50%,rgba(46,46,45,.35) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding-top:96px;padding-bottom:96px}
+.hero h1{font-size:clamp(38px,5.6vw,70px);font-weight:800;margin:18px 0 20px}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#E4E4E0;max-width:600px}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero .peca{background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35);border-bottom:8px solid var(--laranja)}
+.hero .peca{padding:12px}
+.hero .peca img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.hero .peca span{display:block;text-align:center;color:var(--grafite);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:10px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:70px;padding-bottom:70px}.hero .peca{max-width:340px}}
+
+.prova{background:var(--laranja);color:#fff}
+.prova .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.prova .it{padding:28px 22px;border-left:1px solid rgba(255,255,255,.35)}
+.prova .it:first-child{border-left:0;padding-left:0}
+.prova b{display:block;font-family:var(--display);font-size:20px;font-weight:700;line-height:1.15}
+.prova span{font-size:15px;opacity:.95}
+@media(max-width:900px){.prova .wrap{grid-template-columns:1fr 1fr}.prova .it{border-left:0;padding:22px 0}}
+@media(max-width:520px){.prova .wrap{grid-template-columns:1fr}}
+
+section{padding:100px 0}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:52px}
+.cab p{color:var(--cinza);font-size:18px}
+@media(max-width:820px){.cab{grid-template-columns:1fr;gap:16px}section{padding:72px 0}}
+
+/* anatomia */
+.anat{background:var(--claro)}
+.anat .wrap>.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.anat svg{width:100%;height:auto;max-width:460px;margin:0 auto;display:block}
+.partes{display:grid;gap:12px}
+.parte{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:#fff;border-radius:10px;padding:16px 18px;border-left:5px solid var(--laranja)}
+.parte .n{font-family:var(--display);font-weight:800;font-size:22px;color:var(--laranja);line-height:1.1}
+.parte h3{font-size:19px;font-weight:700;margin-bottom:2px}
+.parte p{font-size:15px;color:var(--cinza)}
+@media(max-width:900px){.anat .wrap>.grid{grid-template-columns:1fr}}
+
+/* produtos */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{border:1px solid var(--linha);border-radius:12px;padding:24px 22px;transition:.2s;background:#fff}
+.prod:hover{border-color:var(--laranja);box-shadow:0 14px 30px rgba(232,121,46,.12);transform:translateY(-2px)}
+.prod .ic{width:46px;height:46px;border-radius:10px;background:var(--laranja-claro);display:grid;place-items:center;margin-bottom:16px}
+.prod .ic svg{width:26px;height:26px;stroke:var(--laranja);fill:none;stroke-width:2}
+.prod h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.prod p{font-size:15px;color:var(--cinza)}
+.prod.destaque{background:var(--grafite);color:#fff;border-color:var(--grafite)}
+.prod.destaque p{color:#E0E0DC}
+.prod.destaque .ic{background:var(--laranja)}
+.prod.destaque .ic svg{stroke:#fff}
+.nota-prod{margin-top:22px;font-size:15px;color:var(--cinza)}
+@media(max-width:980px){.prods{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.prods{grid-template-columns:1fr}}
+
+/* por que */
+.porque{background:var(--grafite-escuro);color:#fff}
+.porque .cab p{color:#CFCFCA}
+.razoes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.razao{background:#3A3A39;border-radius:12px;overflow:hidden}
+.razao img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.razao .c{padding:24px}
+.razao .tag{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja)}
+.razao h3{font-size:22px;font-weight:700;margin:6px 0 8px}
+.razao p{font-size:15.5px;color:#D6D6D2}
+@media(max-width:900px){.razoes{grid-template-columns:1fr}}
+
+/* para quem instala */
+.inst .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.inst img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.inst ul{list-style:none;margin-top:24px;display:grid;gap:14px}
+.inst li{display:flex;gap:14px;font-size:17px}
+.inst li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
+.regioes{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.regioes span{background:var(--laranja-claro);color:var(--laranja-escuro);font-weight:700;padding:8px 14px;border-radius:30px;font-size:14px;letter-spacing:.04em}
+@media(max-width:900px){.inst .wrap{grid-template-columns:1fr}}
+
+/* como comprar */
+.compra{background:var(--claro)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+.passo{background:#fff;border-radius:12px;padding:26px 22px;position:relative;border-top:5px solid var(--laranja)}
+.passo .n{font-family:var(--display);font-weight:800;font-size:44px;color:var(--laranja-claro);-webkit-text-stroke:1.5px var(--laranja);line-height:1}
+.passo h3{font-size:19px;font-weight:700;margin:12px 0 6px}
+.passo p{font-size:15px;color:var(--cinza)}
+@media(max-width:900px){.passos{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.passos{grid-template-columns:1fr}}
+
+/* sobre */
+.mvv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mvv .b{border-radius:12px;padding:32px;background:var(--claro)}
+.mvv .b.m{background:var(--laranja);color:#fff}
+.mvv .b.m .eyebrow{color:#fff}.mvv .b.m .eyebrow::before{background:#fff}
+.mvv .b p{font-family:var(--display);font-size:23px;font-weight:600;line-height:1.3;margin-top:12px}
+.valores{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.valores div{border:1px solid var(--linha);border-radius:12px;padding:24px}
+.valores h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.valores h3::before{content:"";display:block;width:30px;height:4px;background:var(--laranja);margin-bottom:14px}
+.valores p{font-size:15px;color:var(--cinza)}
+@media(max-width:900px){.mvv{grid-template-columns:1fr}.valores{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.valores{grid-template-columns:1fr}}
+
+/* orçamento */
+.orc{background:var(--grafite);color:#fff}
+.orc .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.orc h2{margin:14px 0 18px}
+.orc p{color:#E2E2DE}
+.orc .dados{margin-top:28px;display:grid;gap:14px;font-size:15.5px}
+.orc .dados b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--laranja)}
+form{background:#fff;color:var(--grafite-escuro);border-radius:14px;padding:34px;border-top:8px solid var(--laranja)}
+form .aviso{font-size:13px;font-weight:600;background:var(--laranja-claro);color:var(--laranja-escuro);padding:10px 14px;border-radius:6px;margin-bottom:20px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campos .full{grid-column:1/-1}
+label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grafite);margin-bottom:6px}
+input,select,textarea{width:100%;font-family:var(--texto);font-size:16px;padding:13px 14px;border:1.5px solid var(--linha);border-radius:6px;background:var(--claro);color:var(--grafite-escuro)}
+input:disabled,select:disabled,textarea:disabled{cursor:not-allowed;opacity:.75}
+textarea{min-height:96px;resize:none}
+form .btn{width:100%;justify-content:center;margin-top:20px;opacity:.55;cursor:not-allowed}
+@media(max-width:900px){.orc .wrap{grid-template-columns:1fr}.campos{grid-template-columns:1fr}form{padding:24px}}
+
+footer{background:var(--grafite-escuro);color:#C9C9C4;padding:60px 0 26px;font-size:14.5px}
+.rod{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.rod .logo{background:#fff;border-radius:10px;padding:12px 16px;display:inline-block;margin-bottom:16px}
+.rod .logo img{height:56px;width:auto}
+.rod h4{font-family:var(--texto);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja);margin-bottom:14px}
+.rod li{list-style:none;margin-bottom:8px}
+.rod a:hover{color:#fff}
+.base{border-top:1px solid rgba(255,255,255,.12);margin-top:42px;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px;color:#959590}
+@media(max-width:820px){.rod{grid-template-columns:1fr}}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;border:0;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);cursor:pointer}
+.wa svg{width:32px;height:32px;fill:#fff}
+.wa .selo-demo{position:absolute;top:-8px;right:-6px;background:var(--grafite-escuro);color:#fff;font-family:var(--texto);font-weight:700;font-size:9.5px;letter-spacing:.1em;padding:3px 6px;border-radius:10px;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--grafite-escuro);color:#fff;padding:14px 20px;border-radius:8px;font-size:15px;max-width:min(92vw,440px);text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:50;border-left:5px solid var(--laranja)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Modelo de demonstração</b> · proposta de site da Famaplás · textos, missão e valores a validar com a empresa · imagens ilustrativas · formulário e WhatsApp inativos</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="#topo" aria-label="Famaplás, início">
+      <img src="https://famaplas.com.br/images/logo.jpg" alt="Famaplás Pisos Elevados" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="alt">Fama<span class="hl">Plás</span></span>
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#pedestal">O pedestal</a><a href="#produtos">Produtos</a><a href="#porque">Por que a Famaplás</a><a href="#sobre">Sobre</a><a href="#orcamento">Orçamento</a>
+    </nav>
+    <a class="btn btn-laranja" href="#orcamento">Orçamento online</a>
+  </div>
+</header>
+
+<section class="hero" id="topo" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1764185800646-f75f7e16e465?auto=format&fit=crop&w=2000&q=70" alt="">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Fábrica de pedestais · São Paulo</span>
+      <h1>O pedestal que sustenta o piso elevado <span class="hl">de quem instala.</span></h1>
+      <p>A Famaplás fabrica em polipropileno todas as peças do pedestal para piso elevado, seguindo as normas ABNT. O mesmo preço para todo instalador, do pedido pequeno à obra inteira.</p>
+      <div class="acoes">
+        <a class="btn btn-laranja" href="#orcamento">Pedir orçamento</a>
+        <button class="btn btn-linha" type="button" data-demo="whatsapp">Falar no WhatsApp</button>
+      </div>
+    </div>
+    <div class="peca">
+      <img src="https://famaplas.com.br/images/fama-plas-pisos-elevados-home1.jpg" alt="Piso elevado montado sobre pedestais, com o cabeamento por baixo">
+      <span>Piso elevado sobre pedestais</span>
+    </div>
+  </div>
+</section>
+
+<div class="prova">
+  <div class="wrap">
+    <div class="it"><b>Fábrica própria</b><span>em São Paulo, na Mooca</span></div>
+    <div class="it"><b>Normas ABNT</b><span>Associação Brasileira de Normas Técnicas</span></div>
+    <div class="it"><b>Preço igual</b><span>para todo instalador</span></div>
+    <div class="it"><b>Envio</b><span>para o Nordeste, o Rio e o Paraná</span></div>
+  </div>
+</div>
+
+<section class="anat" id="pedestal">
+  <div class="wrap">
+    <div class="grid">
+      <svg viewBox="0 0 420 460" role="img" aria-label="Desenho do pedestal com as quatro partes numeradas">
+        <rect x="40" y="40" width="340" height="26" rx="4" fill="#C9C9C4"/>
+        <text x="210" y="30" text-anchor="middle" font-family="Josefin Sans, Arial" font-size="14" fill="#6B6B69" font-weight="600" letter-spacing="2">PLACA DO PISO</text>
+        <rect x="150" y="66" width="120" height="22" rx="3" fill="#E8792E"/>
+        <rect x="196" y="88" width="28" height="16" fill="#575756"/>
+        <rect x="160" y="104" width="100" height="26" rx="5" fill="#E8792E"/>
+        <rect x="170" y="110" width="80" height="4" fill="#C75F17"/><rect x="170" y="120" width="80" height="4" fill="#C75F17"/>
+        <rect x="190" y="130" width="40" height="200" rx="3" fill="#575756"/>
+        <rect x="196" y="140" width="6" height="180" fill="#6E6E6C"/>
+        <path d="M120 400 L300 400 L268 330 L152 330 Z" fill="#E8792E"/>
+        <rect x="100" y="400" width="220" height="14" rx="3" fill="#C75F17"/>
+        <rect x="20" y="414" width="380" height="10" fill="#E3E3E0"/>
+        <text x="210" y="446" text-anchor="middle" font-family="Josefin Sans, Arial" font-size="14" fill="#6B6B69" font-weight="600" letter-spacing="2">LAJE DA OBRA</text>
+        <g font-family="Exo 2, Arial" font-weight="800" font-size="16" fill="#fff">
+          <circle cx="330" cy="77" r="16" fill="#2E2E2D"/><text x="330" y="83" text-anchor="middle">1</text>
+          <circle cx="330" cy="117" r="16" fill="#2E2E2D"/><text x="330" y="123" text-anchor="middle">2</text>
+          <circle cx="330" cy="230" r="16" fill="#2E2E2D"/><text x="330" y="236" text-anchor="middle">3</text>
+          <circle cx="350" cy="372" r="16" fill="#2E2E2D"/><text x="350" y="378" text-anchor="middle">4</text>
+        </g>
+        <g stroke="#2E2E2D" stroke-width="1.5" stroke-dasharray="4 4">
+          <line x1="270" y1="77" x2="314" y2="77"/><line x1="260" y1="117" x2="314" y2="117"/><line x1="230" y1="230" x2="314" y2="230"/><line x1="290" y1="372" x2="334" y2="372"/>
+        </g>
+      </svg>
+      <div>
+        <span class="eyebrow">Como é o pedestal</span>
+        <h2 style="margin:14px 0 22px">Quatro partes, <span class="hl">uma peça que nivela o piso</span></h2>
+        <div class="partes">
+          <div class="parte"><div class="n">1</div><div><h3>Apoio da placa</h3><p>Onde a placa do piso elevado se apoia.</p></div></div>
+          <div class="parte"><div class="n">2</div><div><h3>Porca niveladora</h3><p>Ajusta a altura de cada pedestal para deixar o piso nivelado.</p></div></div>
+          <div class="parte"><div class="n">3</div><div><h3>Tubo e prolongador</h3><p>Definem a altura do piso; o prolongador aumenta quando a obra pede mais espaço por baixo.</p></div></div>
+          <div class="parte"><div class="n">4</div><div><h3>Base</h3><p>Fixa o pedestal na laje da obra.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="wrap">
+    <div class="cab">
+      <div><span class="eyebrow">Produtos</span><h2 style="margin-top:14px">Todas as peças <span class="hl">de fábrica</span></h2></div>
+      <p>Compre o pedestal completo ou só a peça que falta na obra. Todas em polipropileno, seguindo as normas ABNT.</p>
+    </div>
+    <div class="prods">
+      <div class="prod destaque"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14M8 4v3h8V4M11 7v12M7 21h10l-2-4H9z"/></svg></div><h3>Pedestal para piso elevado</h3><p>O conjunto completo, pronto para instalar.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="5" rx="1"/><path d="M12 14v6"/></svg></div><h3>Apoio da placa</h3><p>A cabeça do pedestal, onde a placa assenta.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 5h10l3 7-3 7H7l-3-7z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Porca niveladora</h3><p>Regula a altura e nivela o piso.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 18h12l-3-6H9z"/><path d="M4 21h16"/></svg></div><h3>Base</h3><p>Apoia o pedestal na laje.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="1"/><path d="M9 9h6M9 15h6"/></svg></div><h3>Prolongador</h3><p>Aumenta a altura do pedestal.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M8 12h8"/></svg></div><h3>Tubo de acoplamento</h3><p>Une as partes do pedestal na altura certa.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l2 4-2 4H6l-2-4z"/></svg></div><h3>Porca base</h3><p>Trava o conjunto na base.</p></div>
+      <div class="prod"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="1"/><path d="M6 11v8M12 11v8M18 11v8M4 19h16"/></svg></div><h3>Piso elevado completo</h3><p>Pedestal e placa para a obra inteira.</p></div>
+    </div>
+    <p class="nota-prod">A Famaplás também fabrica alças plásticas para embalagens.</p>
+  </div>
+</section>
+
+<section class="porque" id="porque">
+  <div class="wrap">
+    <div class="cab">
+      <div><span class="eyebrow">Por que a Famaplás</span><h2 style="margin-top:14px;color:#fff">Fabricante, <span class="hl">não revenda</span></h2></div>
+      <p>Quem instala precisa de peça que nivela certo, chega no prazo e tem o mesmo preço na próxima compra.</p>
+    </div>
+    <div class="razoes">
+      <div class="razao"><img src="https://images.unsplash.com/photo-1717386255773-1e3037c81788?auto=format&fit=crop&w=900&q=70" alt="Linha de produção industrial"><div class="c"><span class="tag">Fábrica</span><h3>Feito por nós, em São Paulo</h3><p>Cada peça sai da nossa fábrica, em polipropileno, seguindo as normas ABNT.</p></div></div>
+      <div class="razao"><img src="https://images.unsplash.com/photo-1580106815433-a5b1d1d53d85?auto=format&fit=crop&w=900&q=70" alt="Corredor técnico com piso claro e portas de vidro"><div class="c"><span class="tag">Na obra</span><h3>Peça que nivela o piso</h3><p>Altura regulável na porca niveladora e no prolongador, para cada laje.</p></div></div>
+      <div class="razao"><img src="https://images.unsplash.com/photo-1673978484281-e9370ac3b81c?auto=format&fit=crop&w=900&q=70" alt="Andar comercial em obra"><div class="c"><span class="tag">Preço</span><h3>O mesmo preço para todos</h3><p>Instalador pequeno ou grande compra pela mesma tabela.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="inst" id="instaladores">
+  <div class="wrap">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=70" alt="Corredor de escritório corporativo com divisórias de vidro">
+    <div>
+      <span class="eyebrow">Para quem instala</span>
+      <h2 style="margin:14px 0 16px">Seu fornecedor de pedestal, <span class="hl">obra após obra</span></h2>
+      <p style="color:var(--cinza);font-size:18px">Atendemos empresas que instalam piso elevado em escritórios, prédios comerciais e áreas residenciais.</p>
+      <ul>
+        <li>Orçamento online ou pelo WhatsApp</li>
+        <li>Peça avulsa ou pedestal completo</li>
+        <li>Tabela única, sem preço diferente por cliente</li>
+        <li>Atendimento direto com a fábrica</li>
+      </ul>
+      <div class="regioes"><span>São Paulo</span><span>Rio de Janeiro</span><span>Paraná</span><span>Nordeste</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="compra" id="como-comprar">
+  <div class="wrap">
+    <div class="cab">
+      <div><span class="eyebrow">Como comprar</span><h2 style="margin-top:14px">Do pedido <span class="hl">à entrega</span></h2></div>
+      <p>Quatro passos, com a fábrica do outro lado.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="n">01</div><h3>Envie o pedido</h3><p>As peças, ou a área em m² e a altura do piso.</p></div>
+      <div class="passo"><div class="n">02</div><h3>Receba o orçamento</h3><p>Pela tabela única da fábrica.</p></div>
+      <div class="passo"><div class="n">03</div><h3>Produção e separação</h3><p>As peças saem da fábrica em São Paulo.</p></div>
+      <div class="passo"><div class="n">04</div><h3>Entrega</h3><p>Em São Paulo e para as outras regiões atendidas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="cab">
+      <div><span class="eyebrow">Sobre a Famaplás</span><h2 style="margin-top:14px">Uma indústria de <span class="hl">pedestais para piso elevado</span></h2></div>
+      <p>Na Mooca, em São Paulo, fabricamos as peças que sustentam o piso elevado de escritórios, prédios comerciais e residências.</p>
+    </div>
+    <div class="mvv">
+      <div class="b m"><span class="eyebrow">Missão</span><p>Fabricar o pedestal que sustenta o piso elevado, com qualidade de norma, para quem instala entregar a obra nivelada.</p></div>
+      <div class="b"><span class="eyebrow">Visão</span><p>Ser o fornecedor de pedestal de referência para quem instala piso elevado no Brasil.</p></div>
+      <div class="valores">
+        <div><h3>Qualidade de fábrica</h3><p>Polipropileno e normas ABNT em cada peça.</p></div>
+        <div><h3>Preço justo e igual</h3><p>A mesma tabela para todo instalador.</p></div>
+        <div><h3>Transparência</h3><p>Orçamento claro, peça por peça.</p></div>
+        <div><h3>Parceria</h3><p>Quem instala volta a comprar porque a peça funciona.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orc" id="orcamento">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Orçamento online</span>
+      <h2>Peça o seu <span class="hl">orçamento</span></h2>
+      <p>Diga as peças ou a área da obra, a altura do piso e a cidade de entrega.</p>
+      <div class="dados">
+        <div><b>Fábrica</b>Rua Madre de Deus, 683 · Mooca · São Paulo · SP</div>
+        <div><b>E-mail</b>famaplas@famaplas.com</div>
+        <div><b>Telefone e WhatsApp</b>número das campanhas a definir</div>
+      </div>
+    </div>
+    <form onsubmit="return false" aria-label="Formulário de orçamento (demonstração, inativo)">
+      <div class="aviso">Formulário de demonstração: inativo, nenhum dado é enviado.</div>
+      <div class="campos">
+        <div><label for="n">Nome</label><input id="n" disabled placeholder="Seu nome"></div>
+        <div><label for="e">Empresa</label><input id="e" disabled placeholder="Sua empresa"></div>
+        <div><label for="c">Cidade e estado</label><input id="c" disabled placeholder="Ex.: Curitiba, PR"></div>
+        <div><label for="w">WhatsApp</label><input id="w" disabled placeholder="(00) 00000-0000"></div>
+        <div><label for="p">O que precisa</label><select id="p" disabled><option>Pedestal completo</option><option>Peças avulsas</option><option>Piso elevado completo</option></select></div>
+        <div><label for="a">Área (m²) ou quantidade</label><input id="a" disabled placeholder="Ex.: 500 m²"></div>
+        <div class="full"><label for="m">Altura do piso e observações</label><textarea id="m" disabled placeholder="Ex.: altura de 30 cm, entrega em março"></textarea></div>
+      </div>
+      <button class="btn btn-laranja" type="button" disabled>Enviar pedido de orçamento</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div><span class="logo"><img src="https://famaplas.com.br/images/logo.jpg" alt="Famaplás Pisos Elevados"></span><p>Fábrica de pedestais para piso elevado, em polipropileno, seguindo as normas ABNT.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#pedestal">O pedestal</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#porque">Por que a Famaplás</a></li><li><a href="#sobre">Sobre</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>Rua Madre de Deus, 683</li><li>Mooca · São Paulo · SP</li><li>famaplas@famaplas.com</li></ul></div>
+    </div>
+    <div class="base"><span>Famaplás · Pisos Elevados</span><span>Modelo de demonstração · V4 Company · Plano de Evolução Digital</span></div>
+  </div>
+</footer>
+
+<button class="wa" type="button" data-demo="whatsapp" aria-label="WhatsApp (demonstração)">
+  <span class="selo-demo">demo</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+</button>
+<div class="toast" id="toast" role="status">Botão de demonstração: o número de WhatsApp das campanhas ainda será definido pela Famaplás.</div>
+
+<script>
+document.querySelectorAll('[data-demo="whatsapp"]').forEach(function(b){
+  b.addEventListener('click',function(){var t=document.getElementById('toast');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},3200);});
+});
+</script>
+</body>
+</html>
