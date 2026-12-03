@@ -1,17 +1,15 @@
-# Site da Famaplás (modelo de página única)
+# Site da Famaplás
 
-Modelo de página única da Famaplás (fábrica de pedestais para piso elevado), feito na Estruturação Estratégica. Publicado em https://famaplas-modelo.vercel.app
+Site da Famaplás (fábrica de pedestais para piso elevado), refeito em 03/12/2026. Publicado em https://famaplas-modelo.vercel.app
 
-O site mostrado à cliente no Plano de Evolução Digital (27/11/2026) é outro: https://famaplas-preview.vercel.app, que tem catálogo de peças, aplicações e calculadora de pedestais. Ele foi feito pelo gestor, e o código dele não está aqui.
-
-Arquivo único em HTML, CSS e JS (`index.html`). O `vercel.json` pede aos buscadores para não indexar a pré-visualização.
+HTML, CSS e JS, sem framework. Páginas: Início, Sobre, Produtos (com uma página por peça em `produtos/`), Aplicações, Calculadora, Orçamento e Contato.
 
 ## O que falta para publicar
 
 - Publicar no domínio atual, famaplas.com.br. O acesso ao domínio e à hospedagem é pedido à diretora.
-- Ativar o pedido de orçamento e o WhatsApp da Famaplás. O número vem da diretora.
+- Ao publicar no domínio, liberar o `robots.txt`, que hoje bloqueia os buscadores (`Disallow: /`). O `sitemap.xml` já aponta para www.famaplas.com.br.
 - Validar os textos com a diretora.
-- Montar o rastreio com o gestor de mídia paga. Os anúncios só ligam depois disso.
+- Montar o rastreio com o gestor de mídia paga: o código da campanha nos links e cada orçamento e clique no WhatsApp contando como resultado. Os anúncios só ligam depois disso.
 
 ## Cuidados
 
