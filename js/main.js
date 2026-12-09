@@ -96,14 +96,15 @@
       e.preventDefault();
       var f = form.elements;
       var missing = [];
-      ['nome', 'telefone'].forEach(function (n) {
-        var ok = f[n].value.trim().length > 1;
+      ['nome', 'telefone', 'email'].forEach(function (n) {
+        var v = f[n].value.trim();
+        var ok = n === 'telefone' ? v.replace(/\D/g, '').length >= 10 : n === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length > 1;
         f[n].setAttribute('aria-invalid', String(!ok));
         if (!ok) missing.push(f[n]);
       });
       if (missing.length) {
         err.hidden = false;
-        err.textContent = 'Preencha seu nome e WhatsApp para enviarmos o orçamento.';
+        err.textContent = 'Preencha seu nome, WhatsApp com DDD e e-mail para enviarmos o orçamento.';
         missing[0].focus();
         return;
       }
@@ -114,13 +115,20 @@
       add('Nome', f.nome.value);
       add('Empresa', f.empresa.value);
       add('WhatsApp', f.telefone.value);
+      add('E-mail', f.email.value);
       add('Cidade/UF', f.cidade.value);
       add('Produtos', prods.join(', '));
       add('Área', f.area.value && f.area.value + ' m²');
       add('Altura acabada', f.altura.value);
       add('Ambiente', f.ambiente.value);
       add('Mensagem', f.mensagem.value);
-      window.dataLayer.push({ event: 'generate_lead', form_id: 'orcamento', produtos: prods.join('|'), ambiente: f.ambiente.value || undefined });
+      // 09/12/2026: o pedido vai também à planilha pelo webhook (js/lead.js), que manda o generate_lead ao dataLayer
+      if (window.Lead) {
+        window.Lead.enviar({ origem_clique: 'formulario_orcamento', nome: f.nome.value, telefone: f.telefone.value, email: f.email.value, empresa_cliente: f.empresa.value, cidade: f.cidade.value, mensagem: lines.join('\n') });
+      } else {
+        window.dataLayer.push({ event: 'generate_lead', form_id: 'orcamento' });
+      }
+      window.dataLayer.push({ event: 'orcamento_detalhe', produtos: prods.join('|'), ambiente: f.ambiente.value || undefined });
       window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     });
   }

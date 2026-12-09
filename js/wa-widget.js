@@ -1,7 +1,9 @@
 /* Widget de pré-qualificação do WhatsApp.
    Base: widget do Site Manuela (portado para JS puro na Escola Clara Luz), adaptado para B2B.
    Intercepta os links de WhatsApp do site (data-cta terminando em "whatsapp" e o botão flutuante).
-   Sem JS os links continuam abrindo o WhatsApp direto. */
+   Sem JS os links continuam abrindo o WhatsApp direto.
+   09/12/2026: pede também o e-mail e manda cada contato à planilha pelo webhook (js/lead.js, window.Lead).
+   A calculadora abre o mesmo pop-up só com o passo de contato (window.FamaWidget.open). */
 (function () {
   'use strict';
   var WHATS = '5511989833238';
@@ -41,21 +43,22 @@
 
   function valid() {
     var k = st.steps[st.i];
-    if (k === 'id') return st.nome.trim().length > 1 && st.tel.replace(/\D/g, '').length >= 10;
+    if (k === 'id') return st.nome.trim().length > 1 && st.tel.replace(/\D/g, '').length >= 10 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(st.email.trim());
     return !!st[k];
   }
 
-  function waUrl() {
+  function msgTexto() {
+    var contato = ['*Nome:* ' + st.nome.trim() + (st.empresa.trim() ? ' (' + st.empresa.trim() + ')' : ''),
+      '*Telefone:* ' + st.tel, '*E-mail:* ' + st.email.trim()];
+    if (st.base) return st.base + '\n\n' + contato.join('\n'); // calculadora: a estimativa + o contato
     var tamLabel = isAlca() ? 'Quantidade' : 'Área';
-    var msg = ['Olá, Famaplás! Vim pelo site e gostaria de um orçamento.', '',
-      '*Nome:* ' + st.nome.trim() + (st.empresa.trim() ? ' (' + st.empresa.trim() + ')' : ''),
-      '*Telefone:* ' + st.tel,
+    return ['Olá, Famaplás! Vim pelo site e gostaria de um orçamento.', ''].concat(contato, [
       '*Interesse:* ' + st.interesse + (st.produto ? ' - ' + st.produtoNome : ''),
       '*Perfil:* ' + st.perfil,
       '*' + tamLabel + ':* ' + st.tamanho,
-      '*Prazo:* ' + st.prazo].join('\n');
-    return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+      '*Prazo:* ' + st.prazo]).join('\n');
   }
+  function waUrl() { return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msgTexto()); }
 
   function render(focus) {
     var k = st.steps[st.i], n = st.steps.length, body = '', bars = '';
@@ -66,6 +69,7 @@
       body = '<h3 tabindex="-1">' + title + '</h3><p class="hint">' + def.hint + '</p>' +
         '<label class="wa-field"><span>Seu nome*</span><input id="wa-nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Nome e sobrenome"></label>' +
         '<label class="wa-field"><span>Seu WhatsApp*</span><input id="wa-tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="(11) 99999-9999"></label>' +
+        '<label class="wa-field"><span>Seu e-mail*</span><input id="wa-email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" placeholder="voce@empresa.com.br"></label>' +
         '<label class="wa-field"><span>Empresa</span><input id="wa-emp" autocomplete="organization" enterkeyhint="next" placeholder="Opcional"></label>';
     } else {
       body = '<h3 tabindex="-1">' + title + '</h3><div class="wa-opts">' + def.opts().map(function (o) {
@@ -75,15 +79,16 @@
     var last = st.i === n - 1;
     var foot = (st.i > 0 ? '<button type="button" class="wa-back">Voltar</button>' : '') +
       (last ? '<a class="wa-go" target="_blank" rel="noopener" href="#">' + GLYPH + 'Abrir no WhatsApp</a>' : '<button type="button" class="wa-next">Continuar</button>');
-    var sub = st.produto ? st.produtoNome + ' · ' : '';
+    var sub = st.produtoNome ? st.produtoNome + ' · ' : '';
     root.querySelector('.wa-panel').innerHTML =
       '<div class="wa-head"><div><b>Orçamento pelo WhatsApp</b><span>' + esc(sub) + 'Passo ' + (st.i + 1) + ' de ' + n + '</span></div><button type="button" class="wa-x" aria-label="Fechar">' + CLOSE + '</button></div>' +
       '<div class="wa-bars">' + bars + '</div><div class="wa-body">' + body + '</div><div class="wa-foot">' + foot + '</div>';
     if (k === 'id') {
-      var ni = root.querySelector('#wa-nome'), ti = root.querySelector('#wa-tel'), ei = root.querySelector('#wa-emp');
-      ni.value = st.nome; ti.value = st.tel; ei.value = st.empresa;
+      var ni = root.querySelector('#wa-nome'), ti = root.querySelector('#wa-tel'), ei = root.querySelector('#wa-emp'), mi = root.querySelector('#wa-email');
+      ni.value = st.nome; ti.value = st.tel; ei.value = st.empresa; mi.value = st.email;
       ni.addEventListener('input', function () { st.nome = ni.value; sync(); });
       ti.addEventListener('input', function () { ti.value = st.tel = fmtPhone(ti.value); sync(); });
+      mi.addEventListener('input', function () { st.email = mi.value; sync(); });
       ei.addEventListener('input', function () { st.empresa = ei.value; });
       if (focus !== false) ni.focus();
     } else if (focus !== false) {
@@ -98,12 +103,14 @@
     if (go) { go.setAttribute('aria-disabled', ok ? 'false' : 'true'); go.setAttribute('href', ok ? waUrl() : '#'); }
   }
 
-  function open(source, produto, produtoNome) {
+  function open(source, produto, produtoNome, base) {
     if (root) return;
     lastFocus = document.activeElement;
     var pre = produto && POR_PRODUTO[produto];
-    st = { source: source, nome: '', tel: '', empresa: '', interesse: pre || '', perfil: '', tamanho: '', prazo: '', produto: produto || '', produtoNome: produtoNome || '', i: 0 };
-    st.steps = pre ? ['id', 'perfil', 'tamanho', 'prazo'] : ['id', 'interesse', 'perfil', 'tamanho', 'prazo'];
+    var c = window.Lead ? window.Lead.contato() : {};
+    st = { source: source, nome: c.nome || '', tel: c.telefone || '', email: c.email || '', empresa: c.empresa || '', interesse: pre || '', perfil: '', tamanho: '', prazo: '', produto: produto || '', produtoNome: produtoNome || '', base: base || '', i: 0 };
+    st.steps = base ? ['id'] : pre ? ['id', 'perfil', 'tamanho', 'prazo'] : ['id', 'interesse', 'perfil', 'tamanho', 'prazo'];
+    if (base) st.produtoNome = 'Estimativa da calculadora';
     root = document.createElement('div');
     root.className = 'wa-overlay';
     root.setAttribute('role', 'dialog');
@@ -130,17 +137,26 @@
       var go = e.target.closest('.wa-go');
       if (go) {
         if (!valid()) return e.preventDefault();
-        track('generate_lead', {
-          form_name: 'whatsapp_widget', lead_source: st.source, lead_nome: st.nome.trim(), lead_empresa: st.empresa.trim() || undefined,
-          lead_telefone: st.tel, lead_telefone_e164: '+55' + st.tel.replace(/\D/g, ''), lead_interesse: st.interesse,
-          lead_perfil: st.perfil, lead_tamanho: st.tamanho, lead_prazo: st.prazo, produto: st.produto || undefined, destination_phone: WHATS
+        // contato para a planilha (webhook) e generate_lead no dataLayer, pelo js/lead.js
+        if (window.Lead) {
+          window.Lead.enviar({ origem_clique: st.source, nome: st.nome, telefone: st.tel, email: st.email, empresa_cliente: st.empresa, mensagem: msgTexto() });
+        } else {
+          track('generate_lead', { form_name: 'whatsapp_widget', lead_source: st.source });
+        }
+        track('wa_widget_submit', {
+          lead_source: st.source, lead_interesse: st.interesse || undefined, lead_perfil: st.perfil || undefined,
+          lead_tamanho: st.tamanho || undefined, lead_prazo: st.prazo || undefined, produto: st.produto || undefined, destination_phone: WHATS
         });
         setTimeout(close, 60);
       }
     });
     root.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') return close();
-      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && st.steps[st.i] === 'id' && valid()) { e.preventDefault(); st.i++; return render(); }
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && st.steps[st.i] === 'id' && valid()) {
+        e.preventDefault();
+        if (st.i === st.steps.length - 1) { var g = root.querySelector('.wa-go'); if (g) g.click(); return; }
+        st.i++; return render();
+      }
       if (e.key !== 'Tab') return;
       var f = root.querySelectorAll('button:not(:disabled), a[href], input');
       if (!f.length) return;
@@ -162,13 +178,15 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a.wa-float, a[data-cta$="whatsapp"]');
     if (!a || a.id === 'c-send') return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // abrir em nova aba continua indo direto
     e.preventDefault();
     var produto = a.dataset.produto || '';
     var nome = '';
     if (produto) { var h1 = document.querySelector('.h1-prod'); nome = h1 ? h1.textContent.trim() : ''; }
     open(a.dataset.cta || 'whatsapp_float', produto, nome);
   });
+
+  // a calculadora abre o mesmo pop-up, só com o passo de contato, e leva a estimativa na mensagem
+  window.FamaWidget = { open: function (source, base) { open(source || 'calculadora', '', '', base || ' '); } };
 
   // botão flutuante aparece depois de rolar um pouco (no topo já existem os CTAs do hero)
   var fl = document.querySelector('.wa-float');

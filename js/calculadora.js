@@ -16,6 +16,7 @@
   var out = { ped: $('c-ped'), sub: $('c-sub'), list: $('c-list'), err: $('c-err'), send: $('c-send') };
   var altOut = form.querySelector('output strong');
   var used = false;
+  var lastMsg = '';
   var fmt = new Intl.NumberFormat('pt-BR');
 
   function num(v) {
@@ -71,7 +72,8 @@
       '*Pedestais estimados:* ' + fmt.format(ped)];
     rows.forEach(function (r) { msg.push('- ' + r[0] + ': ' + (r[1] === null ? 'conforme a altura' : fmt.format(r[1]))); });
     msg.push('', 'Podem confirmar a composição e me passar um orçamento?');
-    out.send.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg.join('\n'));
+    lastMsg = msg.join('\n');
+    out.send.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lastMsg);
     out.send.dataset.pedestais = ped;
     out.send.removeAttribute('aria-disabled');
   }
@@ -95,7 +97,9 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   out.send.addEventListener('click', function (e) {
     if (out.send.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
-    window.dataLayer.push({ event: 'generate_lead', form_id: 'calculadora', pedestais: Number(out.send.dataset.pedestais) || undefined });
+    window.dataLayer.push({ event: 'calculator_send_click', pedestais: Number(out.send.dataset.pedestais) || undefined });
+    // 09/12/2026: antes do WhatsApp, o pop-up pede nome, WhatsApp e e-mail (wa-widget.js); o lead sai de lá
+    if (window.FamaWidget) { e.preventDefault(); window.FamaWidget.open('calculadora', lastMsg); }
   });
   compute();
 })();
