@@ -1,6 +1,6 @@
 /* Calculadora de pedestais (estimativa).
    Grade de placas 600 x 600 mm: pedestais = (colunas + 1) x (linhas + 1), placas = colunas x linhas.
-   Só com a área: 1 pedestal por placa + 15% para as bordas.
+   Só com a área: estimativa comercial de 3,6 pedestais por m².
    Composição por altura, conforme os textos de produto:
    - vão mínimo: apoio + porca base
    - até 15 cm: apoio + porca niveladora + base 02 (estrela)
@@ -12,6 +12,7 @@
   if (!form) return;
   var WA = '5511989833238';
   var PLACA = 0.6;
+  var PEDESTAISESPORM2 = 3.6;
   var $ = function (id) { return document.getElementById(id); };
   var out = { ped: $('c-ped'), sub: $('c-sub'), list: $('c-list'), err: $('c-err'), send: $('c-send') };
   var altOut = form.querySelector('output strong');
@@ -43,7 +44,7 @@
       var a = num(f.area.value);
       if (!a) return fail('Informe a área em metros quadrados.');
       placas = Math.ceil(a / (PLACA * PLACA));
-      ped = Math.ceil(placas * 1.15);
+      ped = Math.ceil(a * PEDESTAISESPORM2);
       desc = fmt.format(a) + ' m², cerca de ' + fmt.format(placas) + ' placas';
     }
     out.err.hidden = true;
